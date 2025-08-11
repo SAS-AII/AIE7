@@ -53,10 +53,19 @@ Run the repository and complete the following:
 
 What is the purpose of the `chunk_overlap` parameter when using `RecursiveCharacterTextSplitter` to prepare documents for RAG, and what trade-offs arise as you increase or decrease its value?
 
+#### ✅ Answer
+`chunk_overlap` preserves continuity across chunk boundaries so information spanning adjacent chunks remains retrievable. Increasing overlap improves recall and reduces boundary misses but adds duplicate tokens, latency, and cost (and can reduce precision); decreasing overlap lowers cost and speeds ingestion but risks missing cross‑chunk context and reduces recall. In this repo, chunks are token‑aware (~750) with `chunk_overlap=0` in `app/rag.py`.
+
 #### ❓ Question:
 
 Your retriever is configured with `search_kwargs={"k": 5}`. How would adjusting `k` likely affect RAGAS metrics such as Context Precision and Context Recall in practice, and why?
 
+#### ✅ Answer
+Increasing `k` generally improves Context Recall (more chances to include needed evidence) but can lower Context Precision by introducing noise and increases latency/cost; decreasing `k` does the opposite. Tune to corpus density and evidence length; 3–5 is a solid starting range.
+
 #### ❓ Question:
 
 Compare the `agent` and `agent_helpful` assistants defined in `langgraph.json`. Where does the helpfulness evaluator fit in the graph, and under what condition should execution route back to the agent vs. terminate?
+
+#### ✅ Answer
+`agent` maps to `simple_agent`, while `agent_helpful` maps to `agent_with_helpfulness` in `langgraph.json`. In the helpful variant, after the agent responds: if there are tool calls it executes the ToolNode first; otherwise it runs the `helpfulness` node. The evaluator returns `HELPFULNESS:Y` to terminate, `HELPFULNESS:N` to route back to the agent, and it also terminates when the loop limit is reached.
