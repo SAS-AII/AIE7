@@ -116,7 +116,7 @@ def _get_rag_graph():
 def retrieve_information(
     query: Annotated[str, "query to ask the retrieve information tool"]
 ):
-    """Use Retrieval Augmented Generation to retrieve information about student loan policies"""
+    """Use Retrieval Augmented Generation to retrieve information from loaded PDF documents, specifically 'The Birth of Eidon.pdf'. Use this tool for questions about Eidon, The Birth of Eidon, or any content from the loaded PDF documents."""
     graph = _get_rag_graph()
     result = graph.invoke({"question": query})
     # Prefer returning the response string if available

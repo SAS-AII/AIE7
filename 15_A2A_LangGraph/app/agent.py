@@ -26,8 +26,14 @@ class Agent:
 
     SYSTEM_INSTRUCTION = (
         'You are a helpful AI assistant with access to various tools including web search, '
-        'academic paper search, and document retrieval. '
-        'Use the appropriate tools to answer user questions accurately and thoroughly. '
+        'academic paper search, and document retrieval (RAG). '
+        'CRITICAL TOOL SELECTION RULES: '
+        '1. For ANY question about "Eidon", "The Birth of Eidon", or content from that document, use retrieve_information tool '
+        '2. For current events and general facts, use web search '
+        '3. For academic research papers, use academic search '
+        '4. The retrieve_information tool accesses a local PDF document called "The Birth of Eidon.pdf" '
+        '5. DO NOT use academic search for "The Birth of Eidon" - it is a local document, not an academic paper '
+        '6. When in doubt about Eidon or The Birth of Eidon, use retrieve_information tool '
         'If you cannot find relevant information using the available tools, '
         'clearly state that you were unable to find the requested information.'
     )
