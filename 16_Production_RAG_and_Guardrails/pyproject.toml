@@ -20,5 +20,11 @@ dependencies = [
     "tavily-python>=0.3.0",
     "arxiv>=2.1.0",
     "cryptography==44.0.3",
-    "guardrails-ai==0.5.14",
+    "guardrails-ai==0.6.6",
+    "cached-path>=1.7.3",
+    "spacy>=3.8.7",
+    "transformers>=4.55.2",
+    "torch>=2.8.0",
+    "openai==1.99.9",
+    "typing-extensions>=4.14.1",
 ]
