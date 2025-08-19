@@ -83,6 +83,63 @@ Build a LangGraph Graph to "use" your application.
 
 Do this by creating a Simple Agent that can make API calls to the 🤖Agent Node above through the A2A protocol. 
 
+### ✅ Activity #2:
+
+**Execute the LangGraph A2A Coordinator Agent**
+
+The `a2a_coordinator_agent.py` demonstrates how to build a LangGraph graph that intelligently coordinates with the main A2A agent through the A2A protocol.
+
+#### 🚀 Quick Execution Steps:
+
+1. **Start the Main A2A Agent Server** (in one terminal):
+   ```bash
+   uv run python -m app
+   ```
+   This starts the main A2A agent on `http://localhost:10000`
+
+2. **Run the A2A Coordinator Agent** (in another terminal):
+   ```bash
+   uv run python app/a2a_coordinator_agent.py
+   ```
+
+3. **Interactive Session**: The coordinator will:
+   - Connect to the main A2A agent automatically
+   - Analyze your requests to decide when to use A2A capabilities
+   - Route queries about "Eidon", "The Birth of Eidon", or document content to the A2A agent
+   - Provide direct responses for general knowledge questions
+
+#### 🎯 Example Queries to Test:
+
+- **A2A Agent Queries** (will use the main agent):
+  - "Tell me about Eidon from The Birth of Eidon"
+  - "What are the main characters in The Birth of Eidon?"
+  - "Search for recent AI research papers"
+  - "Find information about current AI developments"
+
+- **Direct Coordinator Queries** (will respond directly):
+  - "What is the weather like?"
+  - "Explain basic machine learning concepts"
+  - "How do I make coffee?"
+
+#### 🔧 Key Features:
+
+- **Intelligent Routing**: Analyzes requests to determine when A2A agent is needed
+- **A2A Protocol Integration**: Communicates with main agent via HTTP/JSON
+- **Multi-turn Conversations**: Maintains context across interactions
+- **Error Handling**: Graceful fallbacks when A2A agent is unavailable
+- **Real-time Streaming**: Supports streaming responses from A2A agent
+
+#### 🛠️ Technical Architecture:
+
+```
+User Query → Coordinator Analysis → Route Decision → A2A Agent (if needed) → Response
+```
+
+The coordinator uses LangGraph's conditional routing to decide between:
+- **Direct Response**: For general knowledge questions
+- **A2A Agent Query**: For specialized tasks requiring tools (web search, RAG, academic research)
+
+
 ### ❓ Question #1:
 
 What are the core components of an `AgentCard`?
